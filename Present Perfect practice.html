@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Grammar Worksheet - Present Perfect</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; padding: 20px; color: #333; }
+        .container { max-width: 800px; background: white; margin: auto; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; }
+        .info-section { display: flex; justify-content: space-between; margin-bottom: 20px; background: #eef2f7; padding: 15px; border-radius: 8px; }
+        .section { margin-bottom: 30px; border-top: 2px solid #eee; pt: 20px; }
+        h2 { color: #2980b9; font-size: 1.2em; }
+        .question { margin: 15px 0; line-height: 1.8; }
+        select, input[type="text"] { padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 1em; }
+        input[type="text"] { width: 100%; max-width: 500px; border-bottom: 2px solid #3498db; border-top: none; border-left: none; border-right: none; outline: none; }
+        .btn-submit { background: #27ae60; color: white; border: none; padding: 12px 30px; border-radius: 5px; cursor: pointer; font-size: 1.1em; display: block; margin: 20px auto; }
+        .btn-submit:hover { background: #219150; }
+        .result-area { display: none; margin-top: 20px; padding: 20px; border-radius: 8px; background: #fff3cd; border: 1px solid #ffeeba; }
+        .correct { color: #27ae60; font-weight: bold; }
+        .incorrect { color: #e74c3c; font-weight: bold; text-decoration: line-through; }
+        .feedback { font-size: 0.9em; color: #555; display: block; margin-top: 5px; }
+        #copy-btn { background: #3498db; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>English Practice: Present Perfect</h1>
+
+    <div class="info-section">
+        <div><strong>Student Name:</strong> <input type="text" id="studentName" placeholder="Enter your name..." style="width: 200px;"></div>
+        <div><strong>Timer:</strong> <span id="timer">00:00</span></div>
+    </div>
+
+    <div class="section">
+        <h2>b. Circle the correct word.</h2>
+        <div class="question">
+            1. How long 
+            <select class="partB" data-ans="has">
+                <option value="">---</option>
+                <option value="have">have</option>
+                <option value="has">has</option>
+            </select> it supported people to find better jobs?
+        </div>
+        <div class="question">
+            2. It 
+            <select class="partB" data-ans="has">
+                <option value="">---</option>
+                <option value="has">has</option>
+                <option value="have">have</option>
+            </select> raised awareness about animal rights in 20 countries.
+        </div>
+        <div class="question">
+            3. It has donated food to poor families 
+            <select class="partB" data-ans="since">
+                <option value="">---</option>
+                <option value="for">for</option>
+                <option value="since">since</option>
+            </select> 1992.
+        </div>
+        <div class="question">
+            4. How long has it 
+            <select class="partB" data-ans="been">
+                <option value="">---</option>
+                <option value="been">been</option>
+                <option value="being">being</option>
+            </select> interested in conservation?
+        </div>
+        <div class="question">
+            5. It's 
+            <select class="partB" data-ans="organized">
+                <option value="">---</option>
+                <option value="organize">organize</option>
+                <option value="organized">organized</option>
+            </select> a lot of events recently.
+        </div>
+        <div class="question">
+            6. The aim of the charity 
+            <select class="partB" data-ans="for">
+                <option value="">---</option>
+                <option value="for">for</option>
+                <option value="since">since</option>
+            </select> the last three years has been to raise awareness.
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>c. Write sentences using the prompts and the Present Perfect.</h2>
+        <div class="question">
+            1. How long/it/support/poor children?<br>
+            <input type="text" class="partC" data-ans="How long has it supported poor children?">
+        </div>
+        <div class="question">
+            2. It/help/raise awareness/2010.<br>
+            <input type="text" class="partC" data-ans="It has helped raise awareness since 2010.">
+        </div>
+        <div class="question">
+            3. What/else/it/do?<br>
+            <input type="text" class="partC" data-ans="What else has it done?">
+        </div>
+        <div class="question">
+            4. Company/donate/a lot of money/support/conservation.<br>
+            <input type="text" class="partC" data-ans="The company has donated a lot of money to support conservation.">
+        </div>
+        <div class="question">
+            5. It/provide/food/homeless people/70 years.<br>
+            <input type="text" class="partC" data-ans="It has provided food for homeless people for 70 years.">
+        </div>
+    </div>
+
+    <button class="btn-submit" onclick="gradeWorksheet()">Finish & Check</button>
+
+    <div id="resultArea" class="result-area">
+        <h3>Results</h3>
+        <p id="scoreDisplay"></p>
+        <p id="timeDisplay"></p>
+        <p>You can copy the report below to send to your teacher:</p>
+        <textarea id="reportText" style="width:100%; height:100px; padding:10px;"></textarea>
+        <button id="copy-btn" onclick="copyReport()">Copy Result Link/Report</button>
+    </div>
+</div>
+
+<script>
+    // Timer Logic
+    let seconds = 0;
+    const timerElement = document.getElementById('timer');
+    const timerInterval = setInterval(() => {
+        seconds++;
+        let mins = Math.floor(seconds / 60);
+        let secs = seconds % 60;
+        timerElement.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }, 1000);
+
+    function gradeWorksheet() {
+        clearInterval(timerInterval);
+        let score = 0;
+        let total = 0;
+        let reportDetails = "";
+
+        const name = document.getElementById('studentName').value || "Anonymous";
+
+        // Grade Part B
+        document.querySelectorAll('.partB').forEach((sel, index) => {
+            total++;
+            const userVal = sel.value;
+            const correctVal = sel.getAttribute('data-ans');
+            if (userVal === correctVal) {
+                score++;
+                sel.style.border = "2px solid green";
+            } else {
+                sel.style.border = "2px solid red";
+                let hint = document.createElement("span");
+                hint.className = "feedback";
+                hint.innerHTML = `Correct: <b>${correctVal}</b>`;
+                sel.parentNode.appendChild(hint);
+            }
+        });
+
+        // Grade Part C
+        document.querySelectorAll('.partC').forEach((input, index) => {
+            total++;
+            const userVal = input.value.trim().toLowerCase().replace(/[.?]/g, "");
+            const correctVal = input.getAttribute('data-ans').trim().toLowerCase().replace(/[.?]/g, "");
+            
+            if (userVal === correctVal) {
+                score++;
+                input.style.color = "green";
+                input.style.fontWeight = "bold";
+            } else {
+                input.style.color = "red";
+                let hint = document.createElement("span");
+                hint.className = "feedback";
+                hint.innerHTML = `Correct: <b>${input.getAttribute('data-ans')}</b>`;
+                input.parentNode.appendChild(hint);
+            }
+        });
+
+        // Display results
+        const finalTime = timerElement.innerText;
+        document.getElementById('resultArea').style.display = "block";
+        document.getElementById('scoreDisplay').innerHTML = `<strong>Score: ${score}/${total}</strong>`;
+        document.getElementById('timeDisplay').innerText = `Time taken: ${finalTime}`;
+
+        // Create Report for Teacher
+        const report = `STUDENT REPORT\nName: ${name}\nScore: ${score}/${total}\nTime: ${finalTime}\nDate: ${new Date().toLocaleString()}`;
+        document.getElementById('reportText').value = report;
+        
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    function copyReport() {
+        const copyText = document.getElementById("reportText");
+        copyText.select();
+        copyText.setSelectionRange(0, 99999);
+        navigator.clipboard.writeText(copyText.value);
+        alert("Report copied! You can now paste and send it to your teacher.");
+    }
+</script>
+
+</body>
+</html>
